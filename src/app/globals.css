@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Colour values are set from src/config/theme.ts (injected on <html>).
+ * The values below are only fallbacks — edit theme.ts instead.
+ */
+:root {
+  --brand: #1d6fe8;
+  --ink: #0b0b2b;
+  --surface: #f5f8fd;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-50: color-mix(in oklab, var(--brand) 6%, white);
+  --color-brand-100: color-mix(in oklab, var(--brand) 12%, white);
+  --color-brand-200: color-mix(in oklab, var(--brand) 24%, white);
+  --color-brand-300: color-mix(in oklab, var(--brand) 45%, white);
+  --color-brand-400: color-mix(in oklab, var(--brand) 72%, white);
+  --color-brand-500: var(--brand);
+  --color-brand-600: color-mix(in oklab, var(--brand) 86%, black);
+  --color-brand-700: color-mix(in oklab, var(--brand) 72%, black);
+  --color-brand-800: color-mix(in oklab, var(--brand) 55%, black);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: color-mix(in oklab, var(--ink) 68%, white);
+  --color-ink-muted: color-mix(in oklab, var(--ink) 50%, white);
+  --color-line: color-mix(in oklab, var(--ink) 9%, white);
+  --color-surface: var(--surface);
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(11 11 43 / 0.04), 0 8px 24px -12px rgb(11 11 43 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(11 11 43 / 0.04), 0 18px 40px -16px color-mix(in oklab, var(--brand) 40%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand) 20%, white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Faint grid used behind the hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--brand) 8%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Long-form legal pages */
+.prose-legal h2 {
+  @apply mt-12 mb-3 text-xl font-semibold tracking-tight text-ink;
+}
+.prose-legal h3 {
+  @apply mt-8 mb-2 text-base font-semibold text-ink;
+}
+.prose-legal p,
+.prose-legal li {
+  @apply text-[15px] leading-7 text-ink-soft;
+}
+.prose-legal p {
+  @apply my-4;
+}
+.prose-legal ul,
+.prose-legal ol {
+  @apply my-4 space-y-2 pl-5;
+}
+.prose-legal ul {
+  @apply list-disc;
+}
+.prose-legal ol {
+  @apply list-decimal;
+}
+.prose-legal a {
+  @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand;
+}
+.prose-legal strong {
+  @apply font-semibold text-ink;
+}
+.prose-legal mark {
+  @apply rounded bg-amber-100 px-1 text-amber-900;
+}
+.prose-legal hr {
+  @apply my-10 border-line;
+}
